@@ -7,6 +7,8 @@
     "customManagers:makefileVersions",
     "customManagers:githubActionsVersions"
   ],
+  "automerge": true,
+  "platformAutomerge": false,
   "labels": ["dependencies"],
   "schedule": ["before 6am on monday"],
   "prConcurrentLimit": 5,
