@@ -9,7 +9,7 @@
 # slow and crashed the arm64 build with "Illegal instruction".
 
 # --- Stage 1: generate proto stubs (Go + TS) ---
-FROM --platform=$BUILDPLATFORM docker.io/bufbuild/buf:1.75.0@sha256:adf82c7170be6629ec81dc907921ac1699407cd11c4f7fd7521b13c74152f849 AS proto
+FROM --platform=$BUILDPLATFORM docker.io/bufbuild/buf:1.76.0@sha256:d81ef436d89faaffda2f5241ebccc9e4a5a9c3aed626a2dab1a54086b01487ed AS proto
 WORKDIR /src
 COPY buf.yaml buf.gen.yaml ./
 COPY proto ./proto
