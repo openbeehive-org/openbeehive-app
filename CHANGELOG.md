@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Go 1.27.5 and `golang.org/x/net` 0.64.0 fix four standard library flaws that
+  `govulncheck` finds in reach of the server's code: three ways to cause
+  excessive CPU or memory use (GO-2026-7038, GO-2026-7051, GO-2026-7052) and
+  one in HTTPS proxy connections (GO-2026-7049). The server binary and the
+  image are built with them.
+
+### Changed
+
+- Updated dependencies: the web app ships SvelteKit 3.5, Svelte 5.60 and
+  Connect 2.4, and the stubs are generated with buf 1.76.
+
 ## [0.5.1] - 2026-11-22
 
 A small release: signing out ends the session on the server, a footer names

@@ -7,6 +7,8 @@
     "customManagers:makefileVersions",
     "customManagers:githubActionsVersions"
   ],
+  "automerge": true,
+  "platformAutomerge": false,
   "labels": ["dependencies"],
   "schedule": ["before 6am on monday"],
   "prConcurrentLimit": 5,
@@ -17,7 +19,7 @@
   "goGetDirs": ["./internal/config"],
   "pre-commit": { "enabled": true },
   "osvVulnerabilityAlerts": true,
-  "vulnerabilityAlerts": { "labels": ["security"] },
+  "vulnerabilityAlerts": { "groupName": "security updates", "labels": ["security"] },
   "packageRules": [
     {
       "description": "Group all non-major npm updates together",

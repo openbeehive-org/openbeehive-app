@@ -9,7 +9,7 @@
 # slow and crashed the arm64 build with "Illegal instruction".
 
 # --- Stage 1: generate proto stubs (Go + TS) ---
-FROM --platform=$BUILDPLATFORM docker.io/bufbuild/buf:1.75.0@sha256:adf82c7170be6629ec81dc907921ac1699407cd11c4f7fd7521b13c74152f849 AS proto
+FROM --platform=$BUILDPLATFORM docker.io/bufbuild/buf:1.76.0@sha256:d81ef436d89faaffda2f5241ebccc9e4a5a9c3aed626a2dab1a54086b01487ed AS proto
 WORKDIR /src
 COPY buf.yaml buf.gen.yaml ./
 COPY proto ./proto
@@ -29,7 +29,7 @@ ARG SOURCE_DATE_EPOCH=""
 RUN BUILD_COMMIT="$BUILD_COMMIT" SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" npm run build
 
 # --- Stage 3: compile the server with the SPA embedded ---
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS server
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS server
 WORKDIR /src/server
 COPY server/go.mod server/go.sum ./
 RUN go mod download
