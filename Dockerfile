@@ -16,7 +16,7 @@ COPY proto ./proto
 RUN buf generate
 
 # --- Stage 2: build the static SPA ---
-FROM --platform=$BUILDPLATFORM docker.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS app
+FROM --platform=$BUILDPLATFORM docker.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS app
 WORKDIR /app
 COPY app/package.json app/package-lock.json app/.npmrc ./
 RUN npm ci
@@ -29,7 +29,7 @@ ARG SOURCE_DATE_EPOCH=""
 RUN BUILD_COMMIT="$BUILD_COMMIT" SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" npm run build
 
 # --- Stage 3: compile the server with the SPA embedded ---
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS server
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS server
 WORKDIR /src/server
 COPY server/go.mod server/go.sum ./
 RUN go mod download
